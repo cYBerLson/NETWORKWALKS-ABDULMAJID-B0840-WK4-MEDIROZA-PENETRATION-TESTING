@@ -1,0 +1,34 @@
+MEDIROZA DATABASE BACKUP
+AGGREGATE SHAREHOLDER ANALYSIS
+
+Source:
+mediroza_db_backup_2019.sql
+
+Shareholder records analysed: 10
+
+Total ownership percentage: 100%
+Minimum ownership percentage: 4%
+Maximum ownership percentage: 18%
+Average ownership percentage: 10%
+
+Total shares held: 1,000,000
+
+Share class distribution:
+Ordinary: 8 records
+Preferential: 2 records
+
+Method:
+Local Python analysis of the SQL INSERT statement.
+
+Privacy:
+Individual shareholder names and ownership records
+are not reproduced in this summary.
+
+Security relevance:
+The publicly exposed backup contains shareholder
+identity and ownership information, creating a
+confidentiality and potential business intelligence risk.
+
+Limitation:
+The analysis reflects the contents of the backup only.
+Current legal ownership has not been independently verified.

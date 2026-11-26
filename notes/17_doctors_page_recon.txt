@@ -1,0 +1,27 @@
+DOCTORS PAGE RECONNAISSANCE
+
+Target: https://medirozahospital.com/doctors.html
+Local evidence: evidence/web/doctors.html
+
+PUBLIC INFORMATION OBSERVED
+The page lists six doctor profiles:
+
+1. Dr. Anita Naicker - Consultant Cardiologist.
+2. Dr. Johan van der Merwe - Medical Director.
+3. Dr. Fatima Patel - Pediatrician.
+4. Dr. Suresh Moodley - Consultant Radiologist.
+5. Dr. Ahmed Kara - Consultant Physician.
+6. Dr. Rajesh Naidoo - Chief Pathologist.
+
+TECHNICAL OBSERVATIONS
+- CMS generator metadata: Mediroza CMS 1.4.2.
+- Doctor profiles are displayed using HTML card elements.
+- Names use H3 headings.
+- Specialties and responsibilities use paragraph elements.
+- Public navigation links to patient and staff login pages.
+
+SECURITY ASSESSMENT
+The page exposes publicly intended professional roles and specialties.
+No confirmed vulnerability was identified during passive inspection.
+
+METHOD: Passive inspection of publicly accessible HTML.

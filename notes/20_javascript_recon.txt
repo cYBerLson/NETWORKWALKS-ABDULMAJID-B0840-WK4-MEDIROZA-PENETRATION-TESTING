@@ -1,0 +1,24 @@
+JAVASCRIPT RESOURCE RECONNAISSANCE
+
+Target: https://medirozahospital.com
+Evidence directory: evidence/web/
+
+OBSERVATIONS
+- No script tags were identified in the downloaded HTML files.
+- No external .js file references were identified by the search.
+- The patient login page contains an inline onclick event.
+- The inline event toggles password visibility when the Show password checkbox is selected.
+- No comparable inline event was identified in the staff login page.
+
+ASSESSMENT
+The inspection did not identify external JavaScript references
+in the downloaded HTML files.
+
+LIMITATIONS
+This was a static inspection of downloaded HTML.
+It does not establish that the entire application contains no
+JavaScript or that dynamically loaded resources are absent.
+
+No confirmed vulnerability identified.
+
+METHOD: Passive source-code inspection.

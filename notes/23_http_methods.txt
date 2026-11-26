@@ -1,0 +1,30 @@
+HTTP METHODS INSPECTION
+
+Target: https://medirozahospital.com/
+
+HTTP RESPONSE
+- Status: HTTP 200 OK
+- Server: LiteSpeed
+- Content-Length: 0
+
+ADVERTISED METHODS
+- OPTIONS
+- HEAD
+- GET
+- POST
+
+ASSESSMENT
+The server advertises common HTTP methods.
+GET and HEAD support resource retrieval.
+POST supports submission of application data.
+OPTIONS provides communication capability information.
+
+No PUT or DELETE methods were advertised in this response.
+
+LIMITATIONS
+This observation applies to the tested homepage endpoint.
+It does not establish method behavior across every application route.
+
+No confirmed vulnerability identified.
+
+METHOD: Non-destructive HTTP OPTIONS request.

@@ -1,0 +1,43 @@
+MEDIROZA GENERAL HOSPITAL
+LOGIN FORM HIDDEN FIELD INSPECTION
+
+PATIENT PORTAL
+Target: /patient/login.php
+
+Observed:
+- POST form
+- Username input
+- Password input
+- Show-password checkbox
+- Submit button
+- No hidden input observed
+- No visible CSRF/token reference
+
+STAFF PORTAL
+Target: /staff/login.php
+
+Observed:
+- POST form
+- Username input
+- Password input
+- Submit button
+- No hidden input observed
+- No visible CSRF/token reference
+
+SECURITY ASSESSMENT
+
+Neither downloaded login form contains a visible hidden
+input or obvious CSRF token reference.
+
+LIMITATIONS
+
+Static HTML inspection cannot establish whether server-side
+CSRF protections or alternative token mechanisms exist.
+
+No CSRF attack or unauthorized request was attempted.
+
+CONCLUSION
+
+No confirmed CSRF vulnerability based on static inspection.
+Further assessment would require understanding the application's
+request-validation and session-protection mechanisms.

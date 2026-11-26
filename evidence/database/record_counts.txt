@@ -1,0 +1,25 @@
+MEDIROZA DATABASE BACKUP - RECORD COUNT
+
+Source:
+mediroza_db_backup_2019.sql
+
+Verified tables:
+staff: 30 records
+shareholders: 10 records
+
+Total records: 40
+
+Method:
+Local Python script counted SQL value groups.
+No individual record values were printed.
+
+Security impact:
+The publicly accessible backup contains structured staff and
+shareholder information. The staff schema includes contact,
+national identification and salary fields. The shareholder
+schema includes ownership information.
+
+Evidence handling:
+Raw records and personal identifiers are retained locally
+within the authorized training environment and are not
+reproduced in this summary.

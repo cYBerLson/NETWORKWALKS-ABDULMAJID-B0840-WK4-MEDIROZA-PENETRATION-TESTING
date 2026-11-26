@@ -1,0 +1,28 @@
+SITEMAP RECONNAISSANCE
+
+Target: https://medirozahospital.com/sitemap.xml
+
+HTTP RESPONSE
+- Status: HTTP 200 OK
+- Content-Type: application/xml
+- Content-Length: 391 bytes
+- Server header: LiteSpeed
+
+PUBLIC URLS IDENTIFIED
+1. https://medirozahospital.com/index.html
+2. https://medirozahospital.com/about.html
+3. https://medirozahospital.com/doctors.html
+4. https://medirozahospital.com/contact.html
+
+OBSERVATIONS
+- The sitemap is publicly accessible.
+- Four public website pages are listed.
+- All four pages were previously downloaded and inspected.
+- Patient, staff and /old/ paths are not listed.
+
+SECURITY ASSESSMENT
+No confirmed vulnerability identified.
+A sitemap is not necessarily a complete inventory of website resources.
+The absence of a path from the sitemap does not establish that it is inaccessible.
+
+METHOD: Passive sitemap inspection.

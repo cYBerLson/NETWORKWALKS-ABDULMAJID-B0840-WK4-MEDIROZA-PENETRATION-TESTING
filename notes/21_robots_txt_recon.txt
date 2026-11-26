@@ -1,0 +1,28 @@
+ROBOTS.TXT RECONNAISSANCE
+
+Target: https://medirozahospital.com/robots.txt
+
+HTTP RESPONSE
+- Status: HTTP 200 OK
+- Content-Type: text/plain
+- Server header: LiteSpeed
+
+OBSERVED DIRECTIVES
+- User-agent: *
+- Disallow: /patient/
+- Disallow: /staff/
+- Disallow: /old/
+- Sitemap: https://medirozahospital.com/sitemap.xml
+
+SECURITY ASSESSMENT
+The robots.txt file publicly identifies patient, staff and
+legacy directory paths.
+
+Disallow directives are crawler instructions, not access controls.
+Their presence does not establish that these directories are
+publicly accessible or vulnerable.
+
+The /old/ path requires further in-scope assessment.
+
+METHOD: Passive inspection of robots.txt.
+No confirmed vulnerability identified.

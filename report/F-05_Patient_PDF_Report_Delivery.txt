@@ -1,0 +1,64 @@
+FINDING F-05: PATIENT PDF REPORT DELIVERY
+
+Status: Confirmed PDF delivery observation
+Affected URL: https://medirozahospital.com/patient/download.php
+HTTP Responses: 200 OK
+Content-Type: application/pdf
+Web Server: LiteSpeed
+Observed Date: 2026-11-26
+
+DESCRIPTION:
+During the assessment, requests to the patient report
+download endpoint returned PDF-formatted responses.
+
+The captured responses for report IDs 1 and 3 returned
+HTTP 200 OK with Content-Type: application/pdf and
+Content-Disposition attachment headers.
+
+TECHNICAL OBSERVATIONS:
+- Request for report ID 1 returned HTTP 200.
+- Request for report ID 3 returned HTTP 200.
+- Both responses contained PDF-formatted response bodies.
+- The captured requests included a session cookie.
+- The assessor reported retrieving three PDF reports.
+- Password recovery was also reported, but the recovery
+  methodology and encryption strength were not independently
+  assessed.
+
+SECURITY IMPACT:
+Patient reports can contain highly confidential medical
+information. If the application does not enforce proper
+authentication and patient-to-report authorisation, reports
+could potentially be disclosed to unauthorised users.
+
+LIMITATIONS:
+- The captured responses do not independently prove
+  unauthenticated PDF access.
+- Cross-patient authorisation failure has not been verified.
+- The ownership of the requested report IDs was not
+  independently established.
+- The captured PDF response timestamps precede the
+  separately captured login-bypass request timestamp.
+  This chronology discrepancy remains unresolved.
+- Original patient PDFs and their medical contents are
+  excluded from the shared assessment evidence.
+
+EVIDENCE:
+- evidence/screenshots/28_patient_pdf_download_http_response
+- notes/38_patient_download_access_control.txt
+
+RECOMMENDATIONS:
+1. Enforce server-side authentication on every report request.
+2. Verify that each report belongs to the authenticated
+   patient before allowing delivery.
+3. Do not rely on predictable report IDs as access controls.
+4. Store patient documents outside publicly accessible
+   web directories where practical.
+5. Apply secure document encryption and key management.
+6. Log and monitor report access attempts.
+7. Conduct a controlled authorisation retest using
+   synthetic patient accounts and test documents.
+
+SEVERITY:
+Not assigned - PDF delivery is confirmed, but a patient-to-
+report authorisation vulnerability has not been established.

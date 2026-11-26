@@ -1,0 +1,28 @@
+Target: medirozahospital.com
+Date: 24 November 2026
+
+Method: OpenSSL X.509 certificate extension inspection.
+
+Subject Alternative Names:
+- medirozahospital.com
+- www.medirozahospital.com
+
+Extended Key Usage:
+- TLS Web Client Authentication
+- TLS Web Server Authentication
+
+Key Usage:
+- Digital Signature
+- Key Encipherment
+
+Critical extension: Yes
+
+Assessment:
+The certificate includes both the root website hostname
+and its www subdomain. Its listed usage purposes include
+TLS client and server authentication.
+
+Limitation:
+This inspection identifies certificate extensions.
+It does not independently test the security of the
+website's application or its authentication mechanisms.

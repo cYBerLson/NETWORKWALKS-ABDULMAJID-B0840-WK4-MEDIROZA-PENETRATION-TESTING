@@ -1,0 +1,58 @@
+MEDIROZA GENERAL HOSPITAL - STAFF LOGIN RESPONSE HEADERS
+
+Target: https://medirozahospital.com/staff/login.php
+Method: GET
+HTTP Status: HTTP/2 200
+
+OBSERVATIONS
+
+1. The staff login page returned HTTP/2 200.
+2. No Set-Cookie header was observed in this response.
+3. No PHPSESSID cookie was observed.
+4. No Cache-Control header was observed.
+5. X-Powered-By discloses PHP/8.2.36.
+6. Server header identifies LiteSpeed.
+
+COMPARISON WITH PATIENT PORTAL
+
+The patient login response created a PHPSESSID cookie
+with the Secure attribute.
+
+The staff login response did not set a cookie in the
+observed GET response.
+
+SECURITY ASSESSMENT
+
+The difference in session-cookie behavior requires further
+context. It does not prove that the staff portal lacks
+session management.
+
+The absence of Cache-Control in this response is a
+potential security-hardening observation.
+
+LIMITATIONS
+
+Only the normal GET response was inspected.
+No session manipulation or authentication bypass was attempted.
+
+CONCLUSION
+
+The staff portal exposes PHP and web-server information.
+Further assessment is needed to understand its session
+creation and caching behavior.
+
+REPEATABILITY CHECK
+
+A second normal GET request was performed.
+
+Result:
+- HTTP/2 200
+- No Set-Cookie header observed.
+- No Cache-Control header observed.
+- No Pragma header observed.
+- No Expires header observed.
+
+The same result was observed on both requests.
+
+This confirms the behavior on the staff login page GET response only.
+It does not establish caching behavior after authentication.

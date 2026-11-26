@@ -1,0 +1,34 @@
+PATIENT REPORT DOWNLOAD HANDLER - ACCESS CONTROL OBSERVATION
+
+Target:
+https://medirozahospital.com/patient/download.php
+
+Test:
+Unauthenticated HTTP GET request.
+
+Observed response:
+- HTTP status: 302 Found
+- Redirect destination: login.php
+- PHP session cookie initialized
+- Secure cookie attribute present
+- Cache-Control: no-cache, no-store
+- Pragma: no-cache
+
+Interpretation:
+The download handler redirects unauthenticated visitors
+to the patient login page.
+
+Limitations:
+- No patient report PDF was retrieved.
+- Authenticated access control has not been assessed.
+- Patient-to-report ownership enforcement is unverified.
+- This observation does not prove the endpoint is free
+  from authorization vulnerabilities.
+
+Evidence:
+evidence/web/patient_download_redirect_headers.txt
+
+Conclusion:
+An authentication redirect was observed. Further
+authorization conclusions require an approved test
+account and controlled testing.

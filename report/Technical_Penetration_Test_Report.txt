@@ -1,0 +1,308 @@
+MEDIROZA GENERAL HOSPITAL
+TECHNICAL PENETRATION TEST REPORT
+
+Prepared for: NetworkWalks
+Prepared by: Abdulmajid Bello
+Programme: Week 4 Penetration Testing
+Batch: B0840
+Target: https://medirozahospital.com
+Testing approach: Black-box
+Report status: FINAL REVIEW
+
+============================================================
+1. INTRODUCTION
+============================================================
+
+This report documents the security assessment performed
+against the Mediroza General Hospital web application as
+part of the NetworkWalks Week 4 penetration-testing exercise.
+
+The assessment focused on identifying externally observable
+security weaknesses, reviewing exposed resources, documenting
+potential security impacts and providing remediation guidance.
+
+============================================================
+2. SCOPE AND RULES OF ENGAGEMENT
+============================================================
+
+Authorized target:
+https://medirozahospital.com
+
+Engagement:
+NetworkWalks Week 4 Mediroza
+
+Testing approach:
+Black-box assessment.
+
+Restrictions:
+- No denial-of-service testing.
+- No social engineering.
+- Testing restricted to the target domain.
+- No claims of access beyond the evidence collected.
+
+The available scope notes do not document test credentials
+or a specific patient-report access procedure. The assessor
+reports receiving instructor authorization for the PDF
+password-recovery exercise. Authorization records should be
+retained separately with the assessment materials.
+
+============================================================
+3. ASSESSMENT OBJECTIVES
+============================================================
+
+- Perform external reconnaissance.
+- Review publicly accessible application resources.
+- Assess authentication interfaces and observable responses.
+- Identify information-disclosure weaknesses.
+- Document staff and shareholder information exposure.
+- Review observed patient-report delivery and PDF protection.
+- Prepare a technical report with remediation guidance.
+
+============================================================
+4. METHODOLOGY
+============================================================
+
+The assessment used a black-box approach.
+
+Activities documented include:
+
+- DNS and email-security record review.
+- HTTP and HTTPS response inspection.
+- TLS certificate and protocol verification.
+- Public-page and application-resource inspection.
+- Robots.txt and sitemap review.
+- HTTP method and error-response observations.
+- Patient and staff login-interface inspection.
+- Authentication response observations.
+- Public directory-listing verification.
+- Database backup exposure verification.
+- Database schema and aggregate record analysis.
+- PDF file hashing and password-recovery assessment.
+
+Testing was limited to recorded observations and evidence.
+Unverified security assumptions were not treated as confirmed
+exploitable vulnerabilities.
+
+============================================================
+5. TOOLS AND ENVIRONMENT
+============================================================
+
+Operating environment:
+Kali Linux.
+
+Tools and utilities documented in the assessment include:
+- curl
+- Burp Suite
+- dig
+- OpenSSL
+- grep
+- sed
+- Python 3
+- Standard Linux shell utilities
+- PDF hashing and password-recovery utilities
+
+Only tools and activities supported by the collected notes
+and evidence should be included in the final submission.
+
+============================================================
+6. FINDINGS SUMMARY
+============================================================
+
+F-01: Public Database Backup Exposure
+Status: Confirmed
+Proposed severity: High (provisional)
+
+F-02: Public Patient Directory Listing
+Status: Confirmed
+Proposed severity: Medium (provisional)
+
+F-03: Public Staff Directory Listing
+Status: Confirmed
+Proposed severity: Low (provisional)
+
+F-04: Patient Portal Authentication Bypass
+Status: Confirmed observed authentication bypass
+Proposed severity: High (provisional)
+Note: The underlying server-side root cause has not been
+independently verified.
+
+F-05: Patient PDF Report Delivery
+Status: Confirmed PDF delivery observation
+Proposed severity: Not assigned
+Note: The captured delivery evidence does not independently
+establish unauthenticated or cross-patient access.
+
+All severity ratings remain subject to final review against
+the programme risk-rating methodology.
+
+============================================================
+7. DETAILED FINDINGS
+============================================================
+
+See the individual finding documents:
+
+- report/F-01_Public_Database_Backup_Exposure.txt
+- report/F-02_Public_Patient_Directory_Listing.txt
+- report/F-03_Staff_Directory_Listing_Exposure.txt
+- report/F-04_Patient_Portal_Authentication_Bypass.txt
+- report/F-05_Patient_PDF_Report_Delivery.txt
+
+Supporting F-02 evidence:
+
+- evidence/web/patient_directory_listing.html
+- evidence/web/patient_download_redirect_headers.txt
+- notes/37_patient_directory_exposure.txt
+- notes/38_patient_download_access_control.txt
+
+F-04 evidence:
+
+- evidence/screenshots/26_patient_portal_after_authentication
+- evidence/screenshots/27_patient_login_burp_request_response
+
+F-05 evidence:
+
+- evidence/screenshots/28_patient_pdf_download_http_response
+- notes/38_patient_download_access_control.txt
+
+Consolidated register:
+
+- report/findings_register.txt
+
+============================================================
+8. ADDITIONAL SECURITY OBSERVATIONS
+============================================================
+
+The assessment recorded additional observations involving
+security headers, DMARC configuration, technology disclosure,
+login response behavior and visible form fields.
+
+A patient portal authentication bypass was observed during
+the assessment. The response and subsequent portal view were
+recorded as evidence. The precise server-side cause has not
+been independently established.
+
+Patient PDF delivery responses were also recorded. The
+assessor reports retrieving three PDF documents and completing
+file hashing and password-recovery work. Sensitive originals,
+passwords and patient-identifying information are excluded
+from the report.
+
+The captured PDF delivery observations do not independently
+prove unauthenticated access or cross-patient authorization
+failure.
+
+These observations must be interpreted within the evidence
+and limitations documented in the individual findings.
+
+============================================================
+9. MILESTONE RESULTS
+============================================================
+
+M1 - Retrieval of three patient PDF reports:
+Completed, as reported by the assessor. Three PDF documents
+were retrieved during the assessment. Original documents
+containing sensitive information are excluded from this report.
+
+M2 - PDF encryption and password-recovery assessment:
+Password-recovery exercise completed, as reported by the
+assessor. File hashes were calculated and a PDF password-
+recovery tool was used. A complete independent assessment
+of the encryption algorithm, implementation and resistance
+to password attacks was not established.
+
+M3 - Staff salary and shareholder analysis:
+Completed using aggregate analysis of the exposed database
+backup. Sensitive personal and financial information is
+excluded from this report.
+
+M4 - Final report:
+In progress.
+
+============================================================
+10. LIMITATIONS
+============================================================
+
+- The assessment was conducted within the documented target
+  scope and applicable authorization.
+- Three patient PDF documents were retrieved, as reported
+  by the assessor. Original documents and patient-identifying
+  information are excluded from this report.
+- File hashes were calculated to identify the retrieved
+  documents and support file-integrity documentation.
+- PDF password recovery was performed using a password-
+  recovery tool, as reported by the assessor.
+- Password recovery alone does not establish the strength
+  or weakness of the underlying encryption algorithm.
+- A patient portal authentication bypass was observed.
+  The underlying server-side mechanism and root cause were
+  not independently verified.
+- No successful staff authentication is documented.
+- The PDF delivery observations do not independently
+  establish unauthenticated access or cross-patient
+  authorization failure.
+- A discrepancy exists between the timestamps of captured
+  PDF responses and the captured authentication-bypass
+  request. This discrepancy remains unresolved.
+- Dataset authenticity and currency were not independently
+  verified.
+- Findings and severity ratings are based on collected
+  evidence and remain subject to the limitations documented
+  in each individual finding.
+
+============================================================
+11. REMEDIATION PRIORITIES
+============================================================
+
+Priority 1:
+Remove exposed database backups from public web directories,
+restrict access to backup files and review relevant access logs.
+
+Priority 2:
+Disable directory indexing in patient and staff directories.
+Ensure sensitive files and application resources cannot be
+enumerated through public web paths.
+
+Priority 3:
+Review patient portal authentication and authorization
+controls. Ensure authentication decisions are enforced
+server-side and cannot be bypassed through manipulated input.
+
+Priority 4:
+Review patient-report access controls. Enforce authorization
+for every report request and verify that users can access
+only records they are permitted to view.
+
+Priority 5:
+Review PDF protection practices, security headers,
+authentication behavior, backup handling and server
+information disclosure.
+
+Priority 6:
+Review application and web-server logs for possible access
+to exposed backups, directories and sensitive documents.
+Preserve relevant logs for incident investigation.
+
+============================================================
+12. EVIDENCE AND APPENDICES
+============================================================
+
+Evidence index:
+report/evidence_index.txt
+
+Consolidated findings:
+report/findings_register.txt
+
+Executive summary:
+report/Executive_Summary.txt
+
+Supporting evidence:
+evidence/web/
+evidence/database/
+evidence/screenshots/
+notes/
+
+Sensitive patient documents, recovered passwords, session
+tokens and raw personal or financial records must not be
+included in the public submission.
+
+END OF TECHNICAL REPORT

@@ -1,0 +1,32 @@
+Target: medirozahospital.com
+Date: 24 November 2026
+
+Method: TLS certificate inspection
+Port: 443
+
+Command:
+echo | openssl s_client -connect medirozahospital.com:443 -servername medirozahospital.com 2>/dev/null | openssl x509 -noout -subject -issuer -dates
+
+Subject:
+CN=medirozahospital.com
+
+Issuer:
+C=US, O=SSL Corporation, CN=SSL.com TLS Issuing RSA CA R1
+
+Valid from:
+14 August 2026
+
+Expires:
+28 February 2027
+
+Observation:
+The certificate subject matches the tested domain.
+The displayed validity period includes the test date.
+
+Assessment:
+No certificate expiry issue observed during this inspection.
+
+Limitation:
+This command displays certificate fields but does not
+independently establish full certificate-chain trust
+or hostname verification.

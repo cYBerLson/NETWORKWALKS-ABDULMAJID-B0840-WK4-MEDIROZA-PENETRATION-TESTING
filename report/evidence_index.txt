@@ -1,0 +1,218 @@
+NETWORKWALKS WEEK 4 - MEDIROZA
+PENETRATION TEST EVIDENCE INDEX
+Prepared by: Abdulmajid Bello
+Batch: B0840
+Target: https://medirozahospital.com
+
+============================================================
+F-01 - PUBLIC DATABASE BACKUP EXPOSURE
+============================================================
+
+Affected location:
+https://medirozahospital.com/old/
+
+Finding report:
+report/F-01_Public_Database_Backup_Exposure.txt
+
+Evidence:
+- evidence/screenshots/25_old_directory_listing
+- evidence/database/backup_headers.txt
+- evidence/database/mediroza_db_backup_2019.sql
+- evidence/database/database_schema.txt
+- evidence/database/README.txt
+- evidence/database/record_counts.txt
+- evidence/database/salary_analysis.txt
+- evidence/database/shareholder_analysis.txt
+- notes/33_old_directory_listing.txt
+
+Verified observations:
+- Public directory listing observed.
+- SQL backup returned HTTP 200.
+- Backup size: 6346 bytes.
+- 30 staff records and 10 shareholder records.
+- Aggregate salary and ownership analysis completed.
+
+SHA-256:
+15d8b49ae104b073d5b0a7289189bdc3940bbab96168e9bdac882ac59feed257
+
+Evidence handling:
+The original SQL backup is restricted evidence.
+Do not reproduce individual personal or financial records
+in the report. Dataset authenticity and currency have not
+been independently verified. Do not publish the raw SQL
+backup or its sensitive contents.
+
+============================================================
+F-02 - PUBLIC PATIENT DIRECTORY LISTING
+============================================================
+
+Affected location:
+https://medirozahospital.com/patient/
+
+Finding report:
+report/F-02_Public_Patient_Directory_Listing.txt
+
+Evidence:
+- evidence/web/patient_directory_listing.html
+- evidence/web/patient_download_redirect_headers.txt
+- notes/37_patient_directory_exposure.txt
+- notes/38_patient_download_access_control.txt
+
+Verified observations:
+- Patient directory returned HTTP 200 with a listing.
+- Listing disclosed application resources and filenames.
+- Reports directory returned HTTP 403 when tested.
+- Initial unauthenticated download request redirected
+  with HTTP 302 to the login page.
+- The initial directory-listing test did not retrieve
+  patient PDF contents.
+- Later portal and PDF activity is documented separately
+  under F-04 and F-05.
+
+============================================================
+F-03 - PUBLIC STAFF DIRECTORY LISTING
+============================================================
+
+Affected location:
+https://medirozahospital.com/staff/
+
+Finding report:
+report/F-03_Staff_Directory_Listing_Exposure.txt
+
+Evidence:
+- evidence/web/staff_directory_headers.txt
+- evidence/web/staff_directory_listing.html
+
+Verified observations:
+- Staff directory returned HTTP 200.
+- Public listing disclosed the login endpoint.
+- No staff credentials or protected staff information
+  were obtained through this observation.
+
+============================================================
+F-04 - PATIENT PORTAL AUTHENTICATION BYPASS
+============================================================
+
+Affected location:
+https://medirozahospital.com/patient/login.php
+
+Finding report:
+report/F-04_Patient_Portal_Authentication_Bypass.txt
+
+Evidence:
+- evidence/screenshots/26_patient_portal_after_authentication
+- evidence/screenshots/27_patient_login_burp_request_response
+
+Verified observations:
+- A patient login request using an SQL-injection-like
+  input was submitted.
+- The captured response returned HTTP 302 and redirected
+  to portal.php.
+- The user reported that the patient portal opened.
+- The portal view was captured separately.
+- This supports a confirmed observed authentication bypass.
+- SQL injection is a suspected explanation; the exact
+  server-side query and root cause were not independently
+  verified.
+
+Evidence handling:
+Do not reproduce session cookies, credentials, patient
+names, report references or other sensitive information.
+Use redacted screenshots in any shared submission.
+
+============================================================
+F-05 - PATIENT PDF REPORT DELIVERY
+============================================================
+
+Affected location:
+https://medirozahospital.com/patient/download.php
+
+Finding report:
+report/F-05_Patient_PDF_Report_Delivery.txt
+
+Evidence:
+- evidence/screenshots/28_patient_pdf_download_http_response
+- notes/38_patient_download_access_control.txt
+
+Verified observations:
+- Captured requests for report IDs 1 and 3 returned
+  HTTP 200 responses with Content-Type: application/pdf.
+- The responses included PDF attachment headers and
+  PDF-formatted response bodies.
+- The user reported that three PDF reports were retrieved.
+- The captured responses included a session cookie.
+- These observations confirm PDF delivery for the captured
+  requests; they do not independently prove unauthenticated
+  access or cross-patient authorization failure.
+- The user reported password recovery, but the encryption
+  strength and recovery methodology have not been
+  independently assessed.
+- The captured PDF response timestamps precede the
+  separately captured login-bypass request timestamp.
+  This chronology discrepancy remains unresolved.
+
+Evidence handling:
+Do not include original patient PDFs, passwords, session
+cookies, patient names, report references or medical
+information in the shared report or public repository.
+Use only redacted HTTP response evidence.
+
+============================================================
+AUTHENTICATION OBSERVATIONS
+============================================================
+
+Supporting evidence:
+- evidence/web/patient_login_latest.html
+- evidence/web/staff_login.html
+- notes/11_authentication_interfaces.txt
+- notes/12_patient_form_analysis.txt
+- notes/13_staff_form_analysis.txt
+- notes/14_patient_authentication_test.txt
+- notes/15_staff_authentication_observation.txt
+- notes/26_patient_login_response_headers.txt
+- notes/27_staff_login_response_headers.txt
+- notes/28_staff_security_headers.txt
+- notes/29_authentication_security_headers_comparison.txt
+- notes/30_login_response_comparison.txt
+- notes/31_login_form_validation_comparison.txt
+- notes/32_login_form_hidden_fields.txt
+- notes/34_patient_session_cookie.txt
+- notes/35_staff_session_cookie.txt
+- notes/36_authentication_assessment_summary.txt
+- evidence/screenshots/26_patient_portal_after_authentication
+- evidence/screenshots/27_patient_login_burp_request_response
+
+Chronology and limitations:
+Earlier authentication checks recorded failed login attempts.
+A later test produced a redirect to the patient portal and
+a portal view was captured. The earlier notes describe the
+initial testing stage and must not be interpreted as proof
+that no later authentication bypass was observed.
+The exact server-side cause remains unverified.
+
+============================================================
+M3 - STAFF AND SHAREHOLDER ANALYSIS
+============================================================
+
+Source:
+F-01 - Public Database Backup Exposure
+
+Supporting evidence:
+- evidence/database/record_counts.txt
+- evidence/database/salary_analysis.txt
+- evidence/database/shareholder_analysis.txt
+
+Analysis:
+Aggregate staff salary and shareholder ownership analysis
+was completed using the exposed database backup.
+
+============================================================
+CENTRAL REPORT DOCUMENTS
+============================================================
+
+- report/Executive_Summary.txt
+- report/Technical_Penetration_Test_Report.txt
+- report/findings_register.txt
+- report/evidence_index.txt
+
+END OF EVIDENCE INDEX

@@ -1,0 +1,41 @@
+
+WEEK 4 – MEDIROZA GENERAL HOSPITAL
+HOMEPAGE RECONNAISSANCE
+
+Date: 24 November 2026
+Target: https://medirozahospital.com
+Assessment type: Black-box penetration testing
+
+1. Homepage Information
+- Page title: Mediroza General Hospital | Compassionate Care, Advanced Medicine
+- HTML language: English
+- Stated author: Mediroza IT Department
+- Generator metadata: Mediroza CMS 1.4.2
+
+2. Identified Resources
+- /styles.css
+
+3. Identified Public Pages
+- /index.html
+- /about.html
+- /doctors.html
+- /contact.html
+
+4. Identified Authentication Entry Points
+- /staff/login.php
+- /patient/login.php
+
+5. Initial Observations
+- The homepage exposes CMS generator metadata.
+- Separate staff and patient login links are present.
+- Navigation references are repeated across page sections.
+- No vulnerability has been confirmed from these observations.
+
+6. Evidence
+- Local homepage copy: evidence/web/homepage.html
+- Screenshot: evidence/screenshots/12_homepage_retrieval.png
+
+7. Limitations
+This review covers the locally saved public homepage HTML.
+No authentication bypass, private-record access, or exploitation was performed.
+Further testing must follow the instructor-approved training scope.

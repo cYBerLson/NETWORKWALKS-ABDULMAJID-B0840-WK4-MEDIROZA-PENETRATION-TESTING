@@ -1,0 +1,29 @@
+Target: https://medirozahospital.com
+Date: 24 November 2026
+
+Method: HTTPS response-header inspection
+Command:
+curl -sSI --max-time 15 https://medirozahospital.com | grep -iE '^(HTTP/|strict-transport-security:|content-security-policy:|x-content-type-options:|x-frame-options:|referrer-policy:|permissions-policy:)'
+
+HTTP status: HTTP/2 200
+
+Headers not observed in this response:
+1. Strict-Transport-Security
+2. Content-Security-Policy
+3. X-Content-Type-Options
+4. X-Frame-Options
+5. Referrer-Policy
+6. Permissions-Policy
+
+Assessment:
+Potential security-hardening gap. The inspected response
+did not contain the selected security headers.
+
+Limitations:
+This observation applies to the tested homepage response.
+It does not establish that all website pages lack these
+headers or that an exploitable vulnerability exists.
+
+Recommendation:
+Review the website's security-header configuration and
+apply suitable policies after compatibility testing.

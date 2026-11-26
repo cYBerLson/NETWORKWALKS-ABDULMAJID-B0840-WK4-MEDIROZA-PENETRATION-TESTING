@@ -1,0 +1,32 @@
+NETWORKWALKS WEEK 4 - MEDIROZA
+Reconnaissance Note 03: Mail Exchange Records
+
+Target: medirozahospital.com
+Date: 24 November 2026
+Time: 18:03:08 WAT
+Tool: dig
+Command: dig medirozahospital.com MX
+
+DNS Status: NOERROR
+DNS Resolver: 8.8.8.8
+Query Time: 152 ms
+TTL: 14400 seconds (4 hours)
+
+MX Records:
+Priority 5:  mx1-hosting.jellyfish.systems
+Priority 10: mx2-hosting.jellyfish.systems
+Priority 20: mx3-hosting.jellyfish.systems
+
+Interpretation:
+Three MX records were returned.
+The lowest numerical priority (5) is the preferred
+mail delivery destination.
+
+All three records use the same hostname suffix.
+
+Security Assessment:
+Mail infrastructure information is publicly available
+through DNS. No vulnerability has been established.
+
+Evidence:
+evidence/screenshots/03_dns_mx.png

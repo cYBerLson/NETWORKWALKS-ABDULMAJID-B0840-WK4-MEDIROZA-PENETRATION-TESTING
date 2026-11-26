@@ -1,0 +1,65 @@
+FINDING F-04: PATIENT PORTAL AUTHENTICATION BYPASS
+
+Status: Confirmed observed authentication bypass
+Affected URL: https://medirozahospital.com/patient/login.php
+Related endpoint: https://medirozahospital.com/patient/portal.php
+HTTP Response: 302 Found
+Web Server: LiteSpeed
+Observed Date: 2026-11-26
+
+DESCRIPTION:
+During the authorised black-box assessment, a patient login
+request containing SQL-injection-like input was submitted.
+The server returned an HTTP 302 redirect to portal.php.
+The assessor subsequently observed the patient portal,
+which was captured as supporting evidence.
+
+This demonstrates an observed authentication bypass in
+the patient login workflow.
+
+TECHNICAL OBSERVATION:
+- A login request was submitted using crafted input.
+- The response returned HTTP 302 Found.
+- The Location response header pointed to portal.php.
+- The patient portal was subsequently observed.
+- The exact server-side query and authentication logic
+  were not available for inspection.
+
+SECURITY IMPACT:
+If unauthorised users can reach the patient portal without
+valid authentication, confidential patient information
+and other protected portal functions may be exposed.
+The potential impact is significant because this is a
+healthcare application.
+
+ROOT CAUSE ASSESSMENT:
+The input and observed behaviour are consistent with a
+possible SQL injection-related authentication weakness.
+However, the server-side implementation was not inspected.
+SQL injection is therefore a suspected cause, not a
+confirmed root-cause determination.
+
+LIMITATIONS:
+- The assessment was black-box.
+- Server-side source code and database queries were not
+  inspected.
+- No further patient records were accessed for this finding.
+- The finding is based on the captured request, response
+  and observed portal view.
+
+EVIDENCE:
+- evidence/screenshots/26_patient_portal_after_authentication
+- evidence/screenshots/27_patient_login_burp_request_response
+
+RECOMMENDATIONS:
+1. Review and correct the patient login authentication logic.
+2. Use parameterised database queries and prepared statements.
+3. Apply server-side input handling and validation.
+4. Ensure portal access is granted only after successful
+   server-side authentication.
+5. Review authentication events and relevant server logs.
+6. Conduct a controlled retest using a dedicated test account.
+
+SEVERITY:
+HIGH - Provisional; validate against the assessment rubric
+and the confirmed scope of accessible functionality.

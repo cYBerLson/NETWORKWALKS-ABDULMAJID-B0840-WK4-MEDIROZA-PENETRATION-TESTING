@@ -1,0 +1,28 @@
+MEDIROZA DATABASE BACKUP
+AGGREGATE STAFF SALARY ANALYSIS
+
+Source:
+mediroza_db_backup_2019.sql
+
+Records analysed: 30
+
+Currency: South African Rand (ZAR)
+Frequency: Monthly
+
+Minimum monthly salary: ZAR 19,000
+Maximum monthly salary: ZAR 160,000
+Average monthly salary: ZAR 67,566.67
+Median monthly salary: ZAR 45,000
+
+Method:
+Local Python analysis of the SQL INSERT statement.
+Only aggregate statistics were displayed.
+
+Privacy:
+Individual names, national IDs, email addresses,
+phone numbers and salaries are not reproduced here.
+
+Security relevance:
+The exposed backup contains employee compensation
+and identifying information, creating a confidentiality
+and potential privacy risk.

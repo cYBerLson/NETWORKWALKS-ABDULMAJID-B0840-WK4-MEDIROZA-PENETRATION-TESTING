@@ -1,0 +1,4 @@
+Target: https://medirozahospital.com
+Engagement: NetworkWalks Week 4 Mediroza
+Testing type: Black-box
+Restrictions: No DoS, no social engineering, target domain only

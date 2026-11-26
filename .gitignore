@@ -1,0 +1,31 @@
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Session and authentication material
+*session_cookie*
+*session_token*
+*auth_token*
+*passwords*
+
+# Private backups and temporary files
+*.bak
+*.backup
+*.tmp
+*.swp
+*~
+
+# Local system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+*.pyc

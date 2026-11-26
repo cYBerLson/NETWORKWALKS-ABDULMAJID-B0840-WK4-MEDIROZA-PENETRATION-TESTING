@@ -1,0 +1,68 @@
+MEDIROZA GENERAL HOSPITAL
+AUTHENTICATION SECURITY ASSESSMENT SUMMARY
+
+1. PATIENT PORTAL
+Endpoint: /patient/login.php
+- POST authentication form.
+- Username and password fields.
+- One controlled failed login attempt.
+- Response: Username not found.
+- PHPSESSID cookie observed.
+- Secure attribute present.
+- HttpOnly and SameSite not observed.
+- No visible CSRF hidden field identified.
+
+2. STAFF PORTAL
+Endpoint: /staff/login.php
+- POST authentication form.
+- Staff ID and password fields.
+- One controlled failed login attempt.
+- Response: Invalid username or password.
+- No Set-Cookie header observed in inspected GET responses.
+- No visible CSRF hidden field identified.
+
+3. SECURITY HEADER OBSERVATIONS
+Selected security headers were not observed in the
+inspected patient and staff login responses.
+
+4. COMPARATIVE OBSERVATIONS
+- Different login error messages.
+- Different session-cookie behaviour.
+- Both forms submit using POST.
+- No successful authentication achieved.
+
+5. LIMITATIONS
+- No brute-force or credential stuffing performed.
+- No successful login credentials available.
+- Server-side CSRF protection remains unverified.
+- Missing cookie attributes are observations, not proof
+  of an exploitable vulnerability.
+- Session lifecycle after successful authentication
+  has not been assessed.
+
+6. RECOMMENDATIONS
+- Use consistent authentication error messages.
+- Review session initialization and lifecycle.
+- Configure HttpOnly, Secure and appropriate SameSite
+  cookie attributes.
+- Implement and validate CSRF protection.
+- Apply appropriate security headers consistently.
+- Ensure authentication controls are enforced server-side.
+
+7. RELATED EVIDENCE
+- notes/12_patient_form_analysis.txt
+- notes/13_staff_form_analysis.txt
+- notes/14_patient_authentication_test.txt
+- notes/15_staff_authentication_observation.txt
+- notes/26_patient_login_response_headers.txt
+- notes/27_staff_login_response_headers.txt
+- notes/28_staff_security_headers.txt
+- notes/29_authentication_security_headers_comparison.txt
+- notes/30_login_response_comparison.txt
+- notes/31_login_form_validation_comparison.txt
+- notes/32_login_form_hidden_fields.txt
+- notes/34_patient_session_cookie.txt
+- notes/35_staff_session_cookie.txt
+
+END OF ASSESSMENT
+EOFls -lh notes/36_authentication_assessment_summary.txt

@@ -1,0 +1,265 @@
+MEDIROZA GENERAL HOSPITAL
+PENETRATION TEST - CONSOLIDATED FINDINGS REGISTER
+NetworkWalks | Week 4 | Batch B0840
+
+============================================================
+F-01 - PUBLIC DATABASE BACKUP EXPOSURE
+============================================================
+Status: CONFIRMED
+Proposed severity: HIGH (provisional; validate against rubric)
+
+Description:
+A publicly accessible directory exposed an SQL database
+backup file. The backup was retrieved and analysed.
+
+Evidence:
+- Public directory listing under /old/
+- SQL backup accessible without authentication
+- HTTP response and file integrity hash recorded
+- Database schema documented
+- 30 staff records and 10 shareholder records analysed
+- Aggregate salary and ownership analysis completed
+
+Impact:
+Exposure of sensitive organisational information, including
+staff compensation and shareholder information. Potential
+confidentiality, privacy and business risks.
+
+Recommendations:
+- Remove database backups from publicly accessible web roots.
+- Store backups outside the document root.
+- Disable public directory indexing.
+- Restrict backup access to authorised administrators.
+- Apply encryption and appropriate retention controls.
+- Review access logs for possible unauthorised access.
+
+============================================================
+F-02 - PUBLIC PATIENT DIRECTORY LISTING
+============================================================
+Status: CONFIRMED
+Proposed severity: MEDIUM (provisional)
+
+Description:
+The patient directory returned a publicly accessible directory
+listing that disclosed filenames and application structure,
+including the reports directory and PHP endpoints.
+
+Evidence:
+- Patient directory HTTP response
+- Saved directory listing HTML
+- notes/37_patient_directory_exposure.txt
+- Screenshot evidence, where applicable
+
+Impact:
+Disclosure of patient-portal structure may assist further
+attacks. The reports directory itself returned HTTP 403 during
+the initial unauthenticated directory-listing test.
+
+Clarification:
+Subsequent authenticated portal and PDF-download activity is
+documented separately under F-04 and F-05.
+
+Recommendations:
+- Disable directory indexing.
+- Keep logs and sensitive files outside the public web root.
+- Apply server-side authorization to protected resources.
+- Avoid exposing unnecessary application structure.
+
+============================================================
+F-03 - PUBLIC STAFF DIRECTORY LISTING
+============================================================
+Status: CONFIRMED
+Proposed severity: LOW (provisional)
+
+Description:
+The staff directory returned a public directory listing
+revealing the login endpoint and directory structure.
+
+Evidence:
+- Staff directory HTTP response
+- Saved response headers and HTML
+- Reconnaissance notes
+
+Impact:
+Provides information about the staff portal structure.
+No credentials or protected staff information were obtained
+through this directory-listing observation.
+
+Recommendations:
+- Disable directory indexing.
+- Restrict access to administrative resources.
+- Review web-server configuration for unintended listings.
+
+============================================================
+F-04 - PATIENT PORTAL AUTHENTICATION BYPASS
+============================================================
+Status: CONFIRMED OBSERVED AUTHENTICATION BYPASS
+Proposed severity: HIGH (provisional; validate against rubric)
+Suspected underlying cause: SQL injection
+
+Description:
+A POST request was submitted to /patient/login.php using SQL-injection-style test input.
+
+The corresponding captured server response was HTTP 302 Found
+with Location: portal.php and a zero-length response body.
+The user subsequently reported successful access to the
+patient portal.
+
+Evidence:
+- evidence/screenshots/27_patient_login_burp_request_response
+- evidence/screenshots/26_patient_portal_after_authentication
+- Captured POST /patient/login.php request
+- Corresponding HTTP 302 response and portal.php redirect
+
+Impact:
+An authentication bypass may permit access to patient-portal
+functionality without valid credentials. If exploitable by
+unauthorised parties, this could expose confidential patient
+information.
+
+Technical qualification:
+The observed behaviour is consistent with an SQL injection
+authentication bypass. The server-side SQL query and database
+execution were not inspected, so the precise underlying
+mechanism has not been independently verified.
+
+Recommendations:
+- Use parameterised queries and prepared statements.
+- Never concatenate untrusted input into SQL statements.
+- Verify passwords using secure password-hashing functions.
+- Apply server-side authentication checks to every protected
+  endpoint.
+- Review authentication logs and investigate possible access.
+- Conduct controlled regression testing using synthetic
+  accounts and records.
+
+============================================================
+F-05 - PATIENT PDF REPORT DELIVERY
+============================================================
+Status: CONFIRMED PDF DELIVERY OBSERVATION
+Proposed severity: NOT ASSIGNED
+Additional concern: Patient-to-report authorization unverified
+
+Description:
+Requests to /patient/download.php with report identifiers
+returned HTTP 200 responses containing PDF content.
+
+Captured examples include:
+- GET /patient/download.php?id=1
+- GET /patient/download.php?id=3
+
+Observed response characteristics included:
+- HTTP 200 OK
+- Content-Type: application/pdf
+- Content-Disposition indicating PDF attachment
+- PDF file signature beginning %PDF-1.4
+
+The user reported retrieving three PDF reports through the
+patient portal.
+
+Evidence:
+- evidence/screenshots/28_patient_pdf_download_http_response
+- Captured HTTP response for report identifier 1
+- Captured HTTP response for report identifier 3
+- User-reported retrieval of three PDF reports
+
+Impact:
+The reports contain sensitive medical information. Their
+delivery following portal access demonstrates the sensitivity
+of the protected functionality.
+
+Technical qualification:
+The captured requests included a session cookie. These
+responses establish PDF delivery for those requests, but do
+not independently establish unauthenticated access or a
+patient-to-patient authorization bypass. Ownership enforcement
+has not been independently verified.
+
+Recommendations:
+- Enforce authentication and per-record authorization on
+  every report download.
+- Verify that each authenticated patient can access only
+  records explicitly assigned to that patient.
+- Use opaque, non-guessable identifiers as defence in depth,
+  not as a substitute for authorization.
+- Log and monitor report access.
+- Keep medical documents outside directly accessible
+  public directories.
+- Review access logs for potentially inappropriate access.
+
+Privacy restriction:
+Original patient PDFs, patient names, report references,
+medical results, passwords and session tokens must not be
+included in the public report or repository. Use redacted
+evidence only.
+
+============================================================
+ADDITIONAL SECURITY OBSERVATIONS
+============================================================
+- Selected security headers were not observed in inspected
+  responses; scope-wide coverage remains unverified.
+- DMARC policy was observed as p=none.
+- CMS version information was disclosed in inspected pages.
+- Server technology information was disclosed in responses.
+- Authentication error behaviour differed between portals.
+- HttpOnly and SameSite were not observed on the inspected
+  patient login session cookie.
+- A visible CSRF token was not identified in inspected forms;
+  server-side CSRF protection remains unverified.
+
+These observations require further validation before being
+classified as independently exploitable vulnerabilities.
+
+============================================================
+MILESTONE STATUS
+============================================================
+M1 - Three patient PDFs:
+USER-REPORTED COMPLETION; original files excluded from report.
+
+M2 - PDF password/encryption assessment:
+FILE HASHES CALCULATED; PASSWORD RECOVERY REPORTED.
+Independent encryption-strength assessment remains undocumented.
+
+M3 - Salary and shareholder analysis:
+COMPLETED.
+
+M4 - Final report:
+IN PROGRESS.
+
+============================================================
+EVIDENCE FILE REFERENCES
+============================================================
+
+F-01 - PUBLIC DATABASE BACKUP EXPOSURE
+- evidence/database/backup_headers.txt
+- evidence/database/database_schema.txt
+- evidence/database/record_counts.txt
+- evidence/database/salary_analysis.txt
+- evidence/database/shareholder_analysis.txt
+- evidence/database/README.txt
+- report/F-01_Public_Database_Backup_Exposure.txt
+
+F-02 - PUBLIC PATIENT DIRECTORY LISTING
+- evidence/web/patient_directory_listing.html
+- evidence/web/patient_download_redirect_headers.txt
+- notes/37_patient_directory_exposure.txt
+- notes/38_patient_download_access_control.txt
+
+F-03 - PUBLIC STAFF DIRECTORY LISTING
+- evidence/web/staff_directory_listing.html
+- evidence/web/staff_directory_headers.txt
+- report/F-03_Staff_Directory_Listing_Exposure.txt
+
+F-04 - PATIENT PORTAL AUTHENTICATION BYPASS
+- evidence/screenshots/26_patient_portal_after_authentication
+- evidence/screenshots/27_patient_login_burp_request_response
+
+F-05 - PATIENT PDF REPORT DELIVERY
+- evidence/screenshots/28_patient_pdf_download_http_response
+- Captured PDF response for report identifier 1
+- Captured PDF response for report identifier 3
+
+Central evidence index:
+- report/evidence_index.txt
+
+END OF FINDINGS REGISTER

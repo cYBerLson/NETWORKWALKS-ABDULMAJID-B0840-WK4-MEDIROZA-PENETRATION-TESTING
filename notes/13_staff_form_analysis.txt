@@ -1,0 +1,30 @@
+
+STAFF LOGIN FORM ANALYSIS
+Date: 24 November 2026
+Target: Mediroza General Hospital
+
+Source:
+evidence/web/staff_login.html
+
+FORM STRUCTURE
+- Method: POST
+- Action: login.php
+- Visible identifier label: Staff ID
+- Submitted identifier name: username
+- Password field: name="password"
+- Password type: password
+- Autocomplete: off
+- Submit button: Sign in
+
+SECURITY OBSERVATIONS
+- Form uses POST submission.
+- HTTPS was observed during initial assessment.
+- No hidden CSRF token was visible in the inspected form.
+- No show-password checkbox was identified.
+- Server-side authentication and CSRF protections remain unverified.
+- No vulnerability has been confirmed.
+
+LIMITATIONS
+Static HTML inspection only.
+No credentials submitted.
+No authentication bypass attempted.

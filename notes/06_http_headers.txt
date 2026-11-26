@@ -1,0 +1,26 @@
+Target: https://medirozahospital.com
+Date: 24 November 2026
+
+Method: HTTP HEAD request using curl
+Command: curl -I --max-time 15 https://medirozahospital.com
+
+Result: HTTP/2 200
+Content-Type: text/html
+Content-Length: 5445 bytes
+Server: LiteSpeed
+X-Turbo-Charged-By: LiteSpeed
+
+Observations:
+1. The HTTPS endpoint returned a successful response.
+2. The server identifies itself as LiteSpeed.
+3. The response did not visibly include common security
+   headers such as HSTS, CSP, X-Content-Type-Options,
+   or Referrer-Policy.
+
+Assessment:
+Server disclosure is informational, not a confirmed vulnerability.
+The absence of security headers in this response requires
+further verification before drawing a conclusion.
+
+Limitation:
+Only the response to this specific HEAD request was examined.

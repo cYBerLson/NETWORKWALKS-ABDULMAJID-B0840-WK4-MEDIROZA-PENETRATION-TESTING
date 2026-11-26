@@ -1,0 +1,38 @@
+MEDIROZA GENERAL HOSPITAL
+LOGIN FORM VALIDATION COMPARISON
+
+PATIENT PORTAL
+- POST method
+- Relative action: login.php
+- Username and password fields present
+- autocomplete="off"
+- No required attribute observed
+- No maxlength or minlength observed
+- No pattern attribute observed
+- Show-password checkbox present
+
+STAFF PORTAL
+- POST method
+- Relative action: login.php
+- Username and password fields present
+- autocomplete="off"
+- No required attribute observed
+- No maxlength or minlength observed
+- No pattern attribute observed
+- No show-password checkbox observed
+
+ASSESSMENT
+
+Both forms show minimal HTML-level input validation.
+
+This does not establish that server-side validation is missing.
+
+RECOMMENDATION
+
+Implement appropriate client-side usability checks and
+always enforce input validation on the server.
+
+CONCLUSION
+
+No exploitable vulnerability confirmed through static
+form inspection.

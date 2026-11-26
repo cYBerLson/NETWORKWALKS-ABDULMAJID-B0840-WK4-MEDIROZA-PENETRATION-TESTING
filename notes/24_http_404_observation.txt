@@ -1,0 +1,25 @@
+HTTP 404 ERROR HANDLING OBSERVATION
+
+Target: https://medirozahospital.com/
+Test path: /nw-recon-test-404-2026
+
+HTTP RESPONSE
+- Status: HTTP 404 Not Found
+- Content-Type: text/html
+- Server: LiteSpeed
+- Response length: 1251 bytes
+
+OBSERVATIONS
+- The server returned HTTP 404 for the test path.
+- A generic error page was displayed.
+- The page identified LiteSpeed Web Server.
+- No stack trace was observed.
+- No internal file path or database error was observed.
+- Cache-control directives instructed clients not to cache the response.
+
+SECURITY ASSESSMENT
+The nonexistent resource was handled with a 404 response.
+Server software disclosure is informational.
+No confirmed vulnerability identified from this observation.
+
+METHOD: Single non-destructive request to a nonexistent path.

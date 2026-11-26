@@ -1,0 +1,51 @@
+MEDIROZA GENERAL HOSPITAL
+AUTHENTICATION SECURITY HEADERS COMPARISON
+
+TARGETS
+
+Patient: https://medirozahospital.com/patient/login.php
+Staff:   https://medirozahospital.com/staff/login.php
+
+METHOD
+GET requests using curl.
+
+RESULTS
+
+Both endpoints returned HTTP/2 200.
+
+The following headers were not observed on either endpoint:
+
+1. Strict-Transport-Security
+2. Content-Security-Policy
+3. X-Content-Type-Options
+4. X-Frame-Options
+5. Referrer-Policy
+6. Permissions-Policy
+
+ASSESSMENT
+
+Both authentication interfaces exhibit the same
+potential security-hardening gaps.
+
+This may indicate a shared server or application
+security-header configuration.
+
+LIMITATIONS
+
+The assessment covers the two login-page GET responses.
+It does not establish that every route or response
+on the website lacks these headers.
+
+No exploitation was attempted.
+
+RECOMMENDATION
+
+Review the security-header configuration and implement
+appropriate protections across the application.
+
+CONCLUSION
+
+Both authentication endpoints returned successful responses
+without the six selected security headers.
+Treat this as one potential security configuration finding,
+not six independently confirmed vulnerabilities.

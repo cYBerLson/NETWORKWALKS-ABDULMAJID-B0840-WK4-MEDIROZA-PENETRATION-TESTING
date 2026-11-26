@@ -1,0 +1,23 @@
+PATIENT AUTHENTICATION TEST
+Date: 24 November 2026
+
+Test: Single unsuccessful login attempt
+Test username: nw_test_user_2026
+Password: Deliberately fabricated test value
+
+Observed response:
+"Username not found."
+
+Initial security observation:
+The application explicitly indicates that the submitted
+username was not found.
+
+Potential concern:
+Username enumeration through authentication error messages.
+
+Status:
+Potential information disclosure.
+Further verification required using an approved synthetic
+account.
+
+No successful authentication or private data access occurred.

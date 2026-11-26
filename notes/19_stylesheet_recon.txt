@@ -1,0 +1,25 @@
+STYLESHEET RECONNAISSANCE
+
+Target: https://medirozahospital.com/styles.css
+Local evidence: evidence/web/styles.css
+
+OBSERVATIONS
+- CSS custom properties define reusable theme colours.
+- Global styling controls box sizing, margins and typography.
+- Navigation and portal components have dedicated styling.
+- Report rows and document-list components are defined.
+- Responsive layout rules apply at viewport widths below 820px.
+
+SEARCH RESULTS
+- No url() references found.
+- No @import statements found.
+- No sourceMappingURL reference found.
+- No admin, API or debug references found in the targeted search.
+- Portal-related CSS selectors were identified.
+
+SECURITY ASSESSMENT
+No confirmed vulnerability identified.
+The presence of report-related CSS does not demonstrate that
+reports are accessible without authorization.
+
+METHOD: Passive inspection of publicly accessible CSS.

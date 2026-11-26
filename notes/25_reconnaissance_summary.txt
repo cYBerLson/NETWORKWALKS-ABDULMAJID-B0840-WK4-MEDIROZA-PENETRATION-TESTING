@@ -1,0 +1,163 @@
+MEDIROZA GENERAL HOSPITAL
+WEEK 4 - RECONNAISSANCE SUMMARY
+
+1. ENGAGEMENT INFORMATION
+Target: https://medirozahospital.com
+Testing type: Black-box penetration testing
+Project: NetworkWalks Week 4
+Scope: Target domain only
+
+Restrictions:
+- No denial-of-service testing.
+- No social engineering.
+- No testing outside the authorized target domain.
+
+2. DNS RECONNAISSANCE
+- A record: 199.188.201.16
+- Nameservers: dns1.namecheaphosting.com
+               dns2.namecheaphosting.com
+- Three MX records identified.
+- SPF record identified.
+- DMARC policy: p=none.
+
+3. HTTP AND TLS
+- HTTPS homepage returned HTTP 200.
+- HTTP redirected to HTTPS with HTTP 301.
+- LiteSpeed server identified.
+- Selected security headers were not observed in inspected responses.
+- TLS certificate hostname verification succeeded.
+- TLS 1.3 was negotiated during testing.
+- Certificate SAN includes the apex and www hostnames.
+- PHP version information was disclosed in authentication responses.
+
+4. WEB APPLICATION RECONNAISSANCE
+Public pages inspected:
+- Homepage
+- About
+- Doctors
+- Contact
+
+Authentication interfaces identified:
+- /patient/login.php
+- /staff/login.php
+
+Both login forms use POST.
+One controlled failed login attempt was documented on each portal.
+No successful login through either portal was achieved.
+
+5. RESOURCE DISCOVERY
+- robots.txt identifies /patient/, /staff/ and /old/.
+- sitemap.xml lists four public pages.
+- CSS and downloaded HTML files were inspected.
+- No external JavaScript references were identified in the downloaded HTML.
+- Directory listing was accessible at /old/.
+- The listing exposed mediroza_db_backup_2019.sql.
+
+6. HTTP BEHAVIOUR
+- OPTIONS response advertised OPTIONS, HEAD, GET and POST.
+- A nonexistent test path returned HTTP 404.
+- The error page disclosed LiteSpeed server information.
+- No stack trace or internal file path was observed.
+
+7. CONFIRMED SECURITY FINDING
+Publicly accessible database backup:
+
+Location:
+https://medirozahospital.com/old/mediroza_db_backup_2019.sql
+
+Verification:
+- /old/ returned HTTP 200 and exposed a directory listing.
+- SQL backup HEAD request returned HTTP 200.
+- Content-Type: text/x-sql.
+- Content-Length: 6346 bytes.
+- Backup was downloaded and verified locally.
+- SHA-256:
+  15d8b49ae104b073d5b0a7289189bdc3940bbab96168e9bdac882ac59feed257
+
+Database analysis:
+- staff table: 30 records.
+- shareholders table: 10 records.
+- Total: 40 records.
+
+Sensitive field categories identified in the schema:
+- Staff contact information, national identification fields and salaries.
+- Shareholder names and ownership information.
+
+The backup was publicly retrievable without authentication.
+This represents a confirmed sensitive backup exposure.
+Final severity assessment remains pending.
+
+8. OTHER SECURITY OBSERVATIONS
+- DMARC uses monitoring policy p=none.
+- Selected security headers were not observed in inspected responses.
+- CMS generator metadata discloses Mediroza CMS 1.4.2.
+- LiteSpeed information appears in server responses and the 404 page.
+- Login forms contain no visible hidden CSRF token; server-side protection remains unverified.
+- Different login error messages were observed between the patient and staff portals.
+
+These observations require further assessment before being classified
+as independently exploitable vulnerabilities.
+
+9. CURRENT ASSESSMENT STATUS
+- Reconnaissance: Substantially completed.
+- Public database backup exposure: Confirmed.
+- Database schema and record counts: Documented.
+- Successful authentication through patient or staff portal: Not achieved.
+- Three training PDF reports: Not yet retrieved.
+- PDF decryption: Not yet performed.
+- Staff salary/shareholder milestone: Partially completed.
+- Final penetration-testing report: Not yet completed.
+
+10. NEXT PHASE
+- Document the database backup exposure as Finding F-01.
+- Assess its severity and business impact.
+- Continue controlled testing toward the three-PDF objective.
+- Complete the remaining project milestones.
+- Prepare the final penetration-testing report.
+
+11. EVIDENCE
+Supporting notes: notes/
+Supporting screenshots: evidence/screenshots/
+Downloaded website resources: evidence/web/
+Database evidence: evidence/database/
+
+Prepared for: NetworkWalks Week 4 Mediroza Project
+
+12. UPDATED PROJECT STATUS - 25 NOVEMBER 2026
+
+CONFIRMED FINDINGS
+- F-01: Public SQL database backup exposure.
+- F-01: Backup downloaded and integrity hash recorded.
+- F-01: 30 staff records and 10 shareholder records analysed.
+- F-01: Aggregate salary and ownership analysis documented.
+- F-02: Public patient directory listing exposure documented.
+- F-03: Public staff directory listing exposure documented.
+
+MILESTONE STATUS
+- M1: Three patient PDF reports not retrieved.
+- M2: PDF decryption not performed.
+- M3: Staff salary and shareholder analysis completed using
+  aggregate results from the exposed backup.
+- M4: Final penetration-testing report remains in progress.
+
+AUTHENTICATION STATUS
+- No successful patient or staff login achieved.
+- No approved test credentials documented in project notes.
+- Unauthenticated patient portal and download requests
+  redirected to the login page.
+- Patient reports directory listing returned HTTP 403.
+
+EVIDENCE HANDLING
+- Original SQL backup retained locally.
+- SHA-256 integrity hash documented.
+- Aggregate analysis saved without reproducing individual
+  personal records in the report.
+- Raw training data kept within the project evidence folder.
+
+REMAINING WORK
+- Obtain the instructor's approved method or test credentials
+  for the M1 patient-report objective.
+- Complete M2 only when the reports are obtained through
+  the authorized training process.
+- Finalize findings, severity ratings, recommendations,
+  limitations and executive summary for M4.

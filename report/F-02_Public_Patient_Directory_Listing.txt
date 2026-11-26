@@ -1,0 +1,101 @@
+MEDIROZA GENERAL HOSPITAL
+F-02 - PUBLIC PATIENT DIRECTORY LISTING EXPOSURE
+
+Prepared by: Abdulmajid Bello
+Programme: NetworkWalks Week 4
+Batch: B0840
+Target: https://medirozahospital.com
+
+============================================================
+1. FINDING DETAILS
+============================================================
+
+Finding ID: F-02
+Title: Public Patient Directory Listing Exposure
+Status: CONFIRMED
+Proposed severity: MEDIUM (provisional)
+Category: Information Disclosure
+Affected resource: /patient/
+
+============================================================
+2. DESCRIPTION
+============================================================
+
+During the black-box assessment, a request to the patient
+directory returned HTTP 200 and exposed a directory listing.
+
+The listing disclosed application resource names, including
+the reports directory and PHP application endpoints.
+
+This indicates that directory indexing was enabled for the
+observed patient directory.
+
+============================================================
+3. EVIDENCE
+============================================================
+
+Primary evidence:
+- evidence/web/patient_directory_listing.html
+
+Supporting evidence:
+- notes/37_patient_directory_exposure.txt
+- notes/38_patient_download_access_control.txt
+- evidence/web/patient_download_redirect_headers.txt
+
+Observed access-control responses:
+- /patient/reports/ returned HTTP 403.
+- /patient/download.php redirected an unauthenticated
+  request to the login page.
+- /patient/portal.php redirected an unauthenticated
+  request to the login page.
+
+No patient PDF reports were retrieved during this assessment.
+
+============================================================
+4. SECURITY IMPACT
+============================================================
+
+The directory listing reveals the structure and names of
+patient-portal resources. This information may assist further
+reconnaissance and help an attacker identify application
+endpoints.
+
+The observation does not establish unauthorized access to
+patient records or successful access to protected reports.
+
+============================================================
+5. RECOMMENDATIONS
+============================================================
+
+- Disable directory indexing on the patient directory.
+- Ensure sensitive files are stored outside the public
+  web document root where practical.
+- Enforce server-side authorization on every report request.
+- Verify that report access is restricted to the intended
+  authenticated patient.
+- Review server configuration and access logs.
+- Retest the directory after remediation.
+
+============================================================
+6. TEST LIMITATIONS
+============================================================
+
+The assessment did not retrieve patient PDF reports.
+The reports directory returned HTTP 403, while the
+unauthenticated download endpoint redirected to login.
+
+No authenticated report-access test was completed.
+Therefore, cross-patient report authorization remains
+unverified.
+
+============================================================
+7. CONCLUSION
+============================================================
+
+The public patient directory listing is a confirmed
+information-disclosure issue.
+
+Disabling directory indexing and reviewing authorization
+controls are recommended.
+
+END OF FINDING F-02

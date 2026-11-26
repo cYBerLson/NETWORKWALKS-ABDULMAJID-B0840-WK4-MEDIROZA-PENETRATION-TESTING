@@ -1,0 +1,40 @@
+FINDING F-03: PUBLIC STAFF DIRECTORY LISTING
+
+Status: Confirmed
+Affected URL: https://medirozahospital.com/staff/
+HTTP Status: 200 OK
+Content-Type: text/html; charset=UTF-8
+Web Server: LiteSpeed
+
+DESCRIPTION:
+An unauthenticated request to the staff directory returns
+a publicly accessible directory index.
+
+INFORMATION DISCLOSED:
+- Directory path: /staff/
+- Application file: login.php
+- Displayed file size: 2,222 bytes
+- Displayed modification date: 2026-09-04 02:05
+
+SECURITY IMPACT:
+The listing reveals internal application structure and
+helps an external visitor identify staff-facing resources.
+This increases information exposure and may assist further
+targeted reconnaissance.
+
+LIMITATIONS:
+The listing does not disclose staff credentials or prove
+unauthorized access to the staff portal.
+
+EVIDENCE:
+- evidence/web/staff_directory_headers.txt
+- evidence/web/staff_directory_listing.html
+
+RECOMMENDATIONS:
+1. Disable directory indexing on the web server.
+2. Restrict access to internal application directories.
+3. Review directory permissions and exposed resources.
+4. Ensure sensitive application files are not publicly listed.
+
+SEVERITY:
+Pending final risk assessment.

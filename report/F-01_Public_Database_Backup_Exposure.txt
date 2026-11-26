@@ -1,0 +1,138 @@
+NETWORKWALKS WEEK 4 - MEDIROZA GENERAL HOSPITAL
+SECURITY FINDING F-01
+
+TITLE:
+Publicly Accessible Database Backup
+
+AFFECTED RESOURCE:
+https://medirozahospital.com/old/
+
+EXPOSED FILE:
+https://medirozahospital.com/old/mediroza_db_backup_2019.sql
+
+STATUS:
+Confirmed
+
+SEVERITY:
+HIGH (PROVISIONAL)
+
+1. DESCRIPTION
+A publicly accessible directory listing was discovered at
+the /old/ path. The listing exposed a SQL database backup
+named mediroza_db_backup_2019.sql.
+
+The backup was retrievable without authentication.
+
+2. TECHNICAL EVIDENCE
+- Directory listing returned HTTP 200.
+- SQL backup HEAD request returned HTTP 200.
+- Content-Type: text/x-sql.
+- Content-Length: 6346 bytes.
+- The backup was downloaded and verified locally.
+- SHA-256:
+  15d8b49ae104b073d5b0a7289189bdc3940bbab96168e9bdac882ac59feed257
+
+3. DATABASE ANALYSIS
+Tables identified:
+- staff: 30 records.
+- shareholders: 10 records.
+- Total: 40 records.
+
+The staff schema contains fields for contact information,
+national identification and monthly salary.
+
+The shareholder schema contains names, ownership percentages,
+shares held and share classes.
+
+4. SECURITY IMPACT
+An unauthenticated internet user could retrieve the exposed
+database backup.
+
+Depending on the contents and validity of the records, this
+could lead to exposure of confidential staff and shareholder
+information, identity-related information, salary information
+and business ownership details.
+
+Potential consequences include privacy violations, targeted
+fraud, reputational damage and regulatory consequences.
+
+5. REPRODUCTION SUMMARY
+1. Request the /old/ directory on the authorized target.
+2. Observe the publicly accessible directory listing.
+3. Identify the SQL backup filename.
+4. Verify the file availability using an HTTP HEAD request.
+5. Retrieve and inspect the backup within the authorized
+   training environment.
+6. Record the database schema and record counts without
+   reproducing personal identifiers in the report.
+
+6. EVIDENCE REFERENCES
+- Screenshot: evidence/screenshots/25_old_directory_listing
+- HTTP headers: evidence/database/backup_headers.txt
+- Original backup: evidence/database/mediroza_db_backup_2019.sql
+- Schema: evidence/database/database_schema.txt
+- Record counts: evidence/database/record_counts.txt
+- Evidence log: evidence/database/README.txt
+- SHA-256 recorded in evidence/database/README.txt
+
+7. RECOMMENDATIONS
+- Remove database backups from publicly accessible web roots.
+- Disable directory indexing.
+- Store backups outside the web document root.
+- Restrict backup access through appropriate access controls.
+- Encrypt backups at rest and protect encryption keys separately.
+- Review web server access logs for previous downloads.
+- Rotate exposed credentials or secrets if any are found in
+  the backup.
+- Establish a secure backup retention and deletion policy.
+
+8. ASSESSMENT NOTES
+The public exposure and file retrieval are confirmed.
+The actual sensitivity and business impact should be validated
+against the authorized synthetic training dataset.
+Final severity should be assigned using the engagement's
+risk-rating methodology.
+
+
+9. M3 - SUPPORTING STAFF SALARY AND SHAREHOLDER ANALYSIS
+(PART OF F-01 - NOT A SEPARATE SECURITY FINDING)
+
+The exposed SQL backup was analysed locally.
+
+STAFF ANALYSIS
+- Staff records analysed: 30
+- Minimum monthly salary: ZAR 19,000
+- Maximum monthly salary: ZAR 160,000
+- Average monthly salary: ZAR 67,566.67
+- Median monthly salary: ZAR 45,000
+
+SHAREHOLDER ANALYSIS
+- Shareholder records analysed: 10
+- Total recorded ownership: 100%
+- Minimum ownership: 4%
+- Maximum ownership: 18%
+- Average ownership: 10%
+- Total shares recorded: 1,000,000
+- Ordinary share records: 8
+- Preferential share records: 2
+
+SUPPORTING IMPACT ANALYSIS (F-01)
+The backup exposes staff identity and compensation fields,
+as well as shareholder identity and ownership information.
+This creates confidentiality and potential business
+intelligence risks.
+
+The ownership figures describe the backup contents only;
+they do not independently establish current legal ownership.
+
+Evidence:
+- evidence/database/salary_analysis.txt
+- evidence/database/shareholder_analysis.txt
+- evidence/database/record_counts.txt
+
+F-01 PROVISIONAL SEVERITY ASSESSMENT
+Proposed severity: HIGH (provisional), subject to the engagement's
+risk-rating methodology and validation of the synthetic
+training dataset and business impact.
+
+END OF FINDING F-01

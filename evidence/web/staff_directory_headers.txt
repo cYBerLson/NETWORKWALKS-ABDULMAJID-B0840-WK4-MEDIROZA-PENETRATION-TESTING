@@ -1,0 +1,6 @@
+HTTP/2 200
+content-type: text/html; charset=UTF-8
+content-length: 1568
+date: Wed, 25 Nov 2026 00:28:34 GMT
+server: LiteSpeed
+x-turbo-charged-by: LiteSpeed

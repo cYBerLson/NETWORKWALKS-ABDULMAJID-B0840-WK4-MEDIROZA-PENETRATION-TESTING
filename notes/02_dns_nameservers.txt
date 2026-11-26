@@ -1,0 +1,30 @@
+NETWORKWALKS WEEK 4 - MEDIROZA
+Reconnaissance Note 02: Nameserver Enumeration
+
+Target: medirozahospital.com
+Date: 24 November 2026
+Time: 17:56:25 WAT
+Tool: dig
+Command: dig medirozahospital.com NS
+
+Results:
+Nameserver 1: dns1.namecheaphosting.com
+Nameserver 2: dns2.namecheaphosting.com
+
+TTL: 21600 seconds (6 hours)
+DNS Resolver: 8.8.8.8
+Query Time: 124 ms
+DNS Status: NOERROR
+
+Interpretation:
+Two nameserver records were returned.
+The domain's NS records point to Namecheap Hosting nameservers.
+Multiple nameservers provide DNS availability and redundancy.
+
+Security Assessment:
+No vulnerability established by this lookup.
+The NS result alone does not establish whether Cloudflare
+is involved elsewhere in the website's delivery infrastructure.
+
+Evidence:
+evidence/screenshots/02_dns_nameservers.png

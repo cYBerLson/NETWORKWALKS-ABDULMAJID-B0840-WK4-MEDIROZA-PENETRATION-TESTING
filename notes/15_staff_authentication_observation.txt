@@ -1,0 +1,18 @@
+STAFF PORTAL AUTHENTICATION OBSERVATION
+
+Target: https://medirozahospital.com/staff/login.php
+
+Observation:
+The login interface returned the message:
+"Invalid username or password."
+
+Assessment:
+The application uses a generic authentication error.
+This message does not reveal whether a particular staff ID exists.
+
+Limitations:
+Only the observed response is documented.
+No further authentication testing was performed.
+Additional testing requires explicit authorization.
+
+Status: Informational observation; no confirmed vulnerability.

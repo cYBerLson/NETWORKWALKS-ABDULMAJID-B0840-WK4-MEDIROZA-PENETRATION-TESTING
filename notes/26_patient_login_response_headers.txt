@@ -1,0 +1,39 @@
+MEDIROZA GENERAL HOSPITAL - PATIENT LOGIN RESPONSE HEADERS
+
+Target: https://medirozahospital.com/patient/login.php
+Method: GET
+HTTP Status: HTTP/2 200
+
+OBSERVATIONS
+
+1. The application creates a PHP session using PHPSESSID.
+2. The session cookie includes the Secure attribute.
+3. HttpOnly was not observed in the Set-Cookie header.
+4. SameSite was not observed in the Set-Cookie header.
+5. Cache-Control is set to no-store, no-cache, must-revalidate.
+6. Pragma is set to no-cache.
+7. X-Powered-By reveals PHP/8.2.36.
+8. Server header identifies LiteSpeed.
+
+SECURITY ASSESSMENT
+
+Positive:
+- HTTPS session cookie protection is enabled.
+- Authentication page responses include no-cache directives.
+
+Potential hardening observations:
+- HttpOnly was not observed on the session cookie.
+- SameSite was not observed on the session cookie.
+- PHP version information is disclosed.
+
+LIMITATIONS
+
+This was a GET request to the patient login page.
+No authentication bypass, session manipulation, or exploitation was attempted.
+Cookie attributes should be checked across relevant authentication responses
+before assigning a final severity.
+
+CONCLUSION
+
+The response demonstrates PHP session creation and some existing
+security protections. Additional cookie hardening may be appropriate.

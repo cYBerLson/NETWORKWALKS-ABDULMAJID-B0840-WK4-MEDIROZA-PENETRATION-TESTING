@@ -1,0 +1,41 @@
+NETWORKWALKS WEEK 4 - MEDIROZA
+Reconnaissance Note 04: TXT and SPF Analysis
+
+Target: medirozahospital.com
+Date: 24 November 2026
+Time: 18:07:11 WAT
+Tool: dig
+Command: dig medirozahospital.com TXT
+
+DNS Status: NOERROR
+DNS Resolver: 8.8.8.8
+Query Time: 340 ms
+TTL: 14400 seconds
+
+SPF Record:
+v=spf1 +a +mx +ip4:199.188.201.7 +ip4:199.188.201.38 include:spf.web-hosting.com ~all
+
+Analysis:
+The domain publishes an SPF version 1 policy.
+
+Authorised mechanisms:
+- +a
+- +mx
+- +ip4:199.188.201.7
+- +ip4:199.188.201.38
+- include:spf.web-hosting.com
+
+The policy ends with ~all (softfail).
+
+Additional observation:
+The A record previously returned 199.188.201.16,
+while two other IPv4 addresses are explicitly listed
+in the SPF policy. This difference requires context
+before any misconfiguration can be concluded.
+
+Security Assessment:
+SPF configuration identified.
+No confirmed email spoofing vulnerability established.
+
+Evidence:
+evidence/screenshots/04_dns_txt.png

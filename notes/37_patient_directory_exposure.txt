@@ -1,0 +1,47 @@
+NETWORKWALKS WEEK 4 - MEDIROZA
+FINDING: PUBLIC PATIENT DIRECTORY LISTING
+
+Affected URL:
+https://medirozahospital.com/patient/
+
+Observation:
+An unauthenticated GET request returned HTTP 200 and exposed
+a LiteSpeed directory listing.
+
+Exposed entries:
+- reports/
+- download.php
+- error_log
+- login.php
+- logout.php
+- portal.php
+
+Additional verification:
+- /patient/reports/ returned HTTP 403.
+- /patient/error_log returned HTTP 403.
+- /patient/download.php redirected to login.php (302).
+- /patient/portal.php redirected to login.php (302).
+- /patient/logout.php redirected to login.php (302).
+- /patient/login.php returned HTTP 200.
+
+Evidence:
+- evidence/web/patient_directory_listing.html
+- Screenshot: capture the patient directory listing if not already saved.
+
+Security impact:
+Directory indexing reveals internal application structure and
+endpoint names. This can assist an attacker in identifying
+potentially sensitive application functionality.
+
+Limitations:
+No patient PDF contents were accessed through this finding.
+The reports directory denied listing during testing.
+
+Recommended remediation:
+1. Disable directory indexing on the patient directory.
+2. Configure the web server to serve only intended application files.
+3. Keep logs and sensitive files outside the public web root.
+4. Review access controls on report downloads and individual files.
+
+Status:
+Confirmed directory listing exposure.

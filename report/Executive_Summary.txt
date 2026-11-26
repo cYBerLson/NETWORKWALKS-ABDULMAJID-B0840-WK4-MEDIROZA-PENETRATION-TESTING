@@ -1,0 +1,186 @@
+MEDIROZA GENERAL HOSPITAL
+PENETRATION TEST - EXECUTIVE SUMMARY
+
+Prepared for: NetworkWalks
+Prepared by: Abdulmajid Bello
+Programme: Week 4 Penetration Testing
+Batch: B0840
+Target: https://medirozahospital.com
+Assessment approach: Black-box testing
+
+1. ASSESSMENT OVERVIEW
+
+A black-box security assessment was conducted against the
+Mediroza General Hospital web application to identify
+potential security weaknesses affecting information
+confidentiality and application security.
+
+The assessment included public-facing web reconnaissance,
+authentication-interface observations, HTTP and TLS checks,
+directory-listing checks, review of an exposed database
+backup, and observations of the patient portal and PDF
+report delivery workflow.
+
+2. KEY RESULTS
+
+Five findings or security observations were documented:
+
+F-01 - PUBLIC DATABASE BACKUP EXPOSURE
+Proposed severity: HIGH (provisional)
+
+A publicly accessible SQL backup was discovered and retrieved.
+Its structure and aggregate contents were analysed, including
+30 staff records and 10 shareholder records. Dataset authenticity
+and currency were not independently verified.
+
+F-02 - PUBLIC PATIENT DIRECTORY LISTING
+Proposed severity: MEDIUM (provisional)
+
+The patient directory exposed a listing of filenames and
+application resources. An initial unauthenticated download
+request redirected to the login page. Later patient PDF
+activity is documented separately under F-05.
+
+F-03 - PUBLIC STAFF DIRECTORY LISTING
+Proposed severity: LOW (provisional)
+
+The staff directory exposed its listing and login endpoint.
+No staff credentials or protected staff information were
+obtained through this observation.
+
+F-04 - PATIENT PORTAL AUTHENTICATION BYPASS
+Proposed severity: HIGH (provisional)
+
+A crafted patient login request returned HTTP 302 to
+portal.php, and the patient portal was subsequently observed.
+This supports an observed authentication bypass. The behaviour
+is consistent with a possible SQL injection-related weakness,
+but the server-side cause was not independently verified.
+
+F-05 - PATIENT PDF REPORT DELIVERY
+Severity: NOT ASSIGNED
+
+Captured requests for report IDs 1 and 3 returned HTTP 200
+with PDF-formatted responses. The assessor reports retrieving
+three PDF reports, calculating their file hashes and recovering
+their passwords using a PDF password-recovery tool.
+
+The captured responses do not independently establish
+unauthenticated access or cross-patient authorisation failure.
+Password recovery does not, by itself, establish the strength
+or weakness of the underlying encryption.
+
+Severity ratings are provisional and should be reviewed
+against the programme's risk-rating methodology. F-05 is
+an observation rather than a confirmed access-control flaw.
+
+3. BUSINESS AND SECURITY IMPLICATIONS
+
+The exposed database backup presents a significant
+information-disclosure concern because it contained staff
+and shareholder information, including compensation and
+ownership-related fields.
+
+The observed patient portal authentication bypass is a
+significant concern because unauthorised portal access could
+expose confidential healthcare information or protected
+application functions.
+
+Patient PDF delivery requires careful authorisation controls.
+The assessment evidence confirms PDF delivery for the
+captured requests but does not establish whether reports
+belonging to other patients could be accessed.
+
+Public directory listings disclose application structure
+that may assist further reconnaissance. They should be
+disabled where directory contents are not intended for
+public access.
+
+4. RECOMMENDED PRIORITIES
+
+- Remove database backups from public web directories.
+- Store backups outside the web document root.
+- Investigate and remediate the observed patient login
+  authentication bypass.
+- Review login logic and use parameterised database queries.
+- Enforce server-side authentication and patient-to-report
+  authorisation on every report download.
+- Disable directory indexing on patient and staff directories.
+- Review web-server access logs for possible backup access.
+- Apply appropriate backup encryption and retention controls.
+- Review security-header and session-management configurations.
+- Retest affected functionality using approved synthetic
+  accounts and test documents.
+
+5. MILESTONE COMPLETION
+
+M1 - Retrieval of three patient PDF reports:
+COMPLETED, AS REPORTED BY ASSESSOR. Three PDF reports were
+retrieved during the assessment. Original reports are excluded
+from shared evidence because they contain sensitive patient data.
+
+M2 - PDF hashing and password-recovery exercise:
+COMPLETED, AS REPORTED BY ASSESSOR. File hashes were calculated
+and a PDF password-recovery tool was used to recover document
+passwords. A complete independent assessment of the encryption
+algorithm, implementation and resistance to password attacks
+was not established.
+
+M3 - Staff salary and shareholder analysis:
+COMPLETED using aggregate analysis of the exposed backup.
+Sensitive personal and financial information is excluded.
+
+M4 - Final penetration-testing report:
+IN PROGRESS.
+
+6. ASSESSMENT LIMITATIONS
+
+Earlier unauthenticated patient portal and download requests
+redirected to the login page. A later crafted login request
+returned HTTP 302 to portal.php, and the patient portal was
+subsequently observed. These observations represent different
+stages of testing and should not be conflated.
+
+Captured PDF responses for report IDs 1 and 3 returned
+HTTP 200 and contained PDF-formatted response bodies.
+The captured requests included a session cookie. The response
+timestamps precede the separately captured login-bypass
+request timestamp. This chronology discrepancy remains
+unresolved and is not assumed to have a particular cause.
+
+The assessor reports retrieving three PDF documents and
+performing file hashing and password recovery. The captured
+delivery evidence does not independently establish whether
+the requested reports belonged to another patient or whether
+cross-patient authorisation controls could be bypassed.
+
+Password recovery does not independently establish the
+strength of the underlying encryption. The exact server-side
+cause of the login behaviour was also not verified through
+source-code or database-query inspection.
+
+Original patient PDFs, medical contents, recovered passwords,
+session cookies and other sensitive information are excluded
+from the shared assessment materials.
+
+The findings reflect the evidence collected during the
+assessment and should not be interpreted as proof that every
+application component or vulnerability was tested.
+
+7. OVERALL CONCLUSION
+
+The assessment documented three public information-disclosure
+findings, an observed patient portal authentication bypass,
+and a patient PDF delivery observation.
+
+The database backup exposure and patient portal authentication
+bypass should receive priority remediation. Patient and staff
+directory indexing should also be disabled. The report
+download workflow should be reviewed to ensure that every
+document is accessible only to its authorised patient.
+
+Further validation should use instructor-approved synthetic
+accounts and test documents. The final risk ratings should
+be reviewed against the NetworkWalks assessment rubric.
+
+END OF EXECUTIVE SUMMARY

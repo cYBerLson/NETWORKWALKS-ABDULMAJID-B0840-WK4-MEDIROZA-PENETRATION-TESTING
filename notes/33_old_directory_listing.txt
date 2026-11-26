@@ -1,0 +1,54 @@
+Finding: Publicly Accessible Directory Listing
+Target: https://medirozahospital.com/old/
+Date observed: 25 November 2026
+Time observed: 00:30 WAT (server response timestamp converted from GMT)
+
+HTTP response: 200 OK
+Web server: LiteSpeed
+Directory listing: Enabled
+
+Disclosed filename:
+mediroza_db_backup_2019.sql
+
+Displayed file size: 7 KB
+Displayed modification date: 2026-09-04 02:02
+
+Evidence:
+A GET request to /old/ returned an automatically generated directory index.
+The listing disclosed the filename and direct path of a database backup.
+
+Security impact:
+Directory listing exposes internal file names and may disclose sensitive
+backup material if the listed files are accessible.
+
+Limitations:
+The backup contents have not been retrieved or inspected.
+The sensitivity of its contents and the impact of accessing the file
+remain unverified.
+
+Preliminary classification:
+Information disclosure through directory listing.
+Severity requires further assessment.
+
+Recommendation:
+Disable directory indexing and remove database backups from publicly
+accessible web directories. Store backups outside the web root and
+restrict access appropriately.
+
+File accessibility verification:
+Method: HEAD
+URL: https://medirozahospital.com/old/mediroza_db_backup_2019.sql
+
+HTTP response: 200 OK
+Content-Type: text/x-sql
+Content-Length: 6346 bytes
+Last-Modified: 2026-09-04 02:02:11 GMT
+
+Conclusion:
+The server confirms that the listed SQL backup resource is available
+through an unauthenticated HEAD request. File contents have not been
+retrieved or inspected.
+
+Impact:
+Potential exposure of database backup material. Actual data sensitivity
+and confidentiality impact remain unverified.

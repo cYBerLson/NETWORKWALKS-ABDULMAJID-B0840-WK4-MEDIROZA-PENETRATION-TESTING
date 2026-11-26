@@ -1,0 +1,21 @@
+Target: medirozahospital.com
+Record queried: _dmarc.medirozahospital.com TXT
+Date: 24 November 2026
+Result: NOERROR
+DMARC record: v=DMARC1; p=none;
+TTL: 14400 seconds
+DNS resolver: 8.8.8.8
+
+Observation:
+The domain publishes a DMARC record with p=none.
+This indicates monitoring-only policy rather than quarantine
+or rejection enforcement.
+
+Security consideration:
+Review DMARC reporting and authentication alignment.
+A stronger enforcement policy may be considered after
+legitimate email sources are verified.
+
+Limitation:
+This DNS observation alone does not prove successful
+email spoofing or exploitation.

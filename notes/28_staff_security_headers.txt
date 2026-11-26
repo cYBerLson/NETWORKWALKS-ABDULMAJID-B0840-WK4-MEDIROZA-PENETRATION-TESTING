@@ -1,0 +1,48 @@
+MEDIROZA GENERAL HOSPITAL - STAFF LOGIN SECURITY HEADERS
+
+Target: https://medirozahospital.com/staff/login.php
+
+TEST 1: HEAD REQUEST
+HTTP Status: HTTP/2 200
+Selected security headers observed: None
+
+TEST 2: GET REQUEST
+HTTP Status: HTTP/2 200
+Selected security headers observed: None
+
+HEADERS CHECKED
+
+1. Strict-Transport-Security
+2. Content-Security-Policy
+3. X-Content-Type-Options
+4. X-Frame-Options
+5. Referrer-Policy
+6. Permissions-Policy
+
+OBSERVATION
+
+None of the six selected security headers appeared in either
+the HEAD or GET response.
+
+SECURITY SIGNIFICANCE
+
+The missing headers represent potential security-hardening gaps.
+
+Possible implications include reduced browser-level protection
+against clickjacking, content injection and MIME sniffing.
+
+LIMITATIONS
+
+No exploitation was attempted.
+The absence of these headers does not independently prove
+that an exploitable vulnerability exists.
+
+RECOMMENDATION
+
+Review the application's security-header configuration and
+implement appropriate protections based on application requirements.
+
+CONCLUSION
+
+The staff login endpoint consistently omitted the six selected
+security headers in the two tested response types.

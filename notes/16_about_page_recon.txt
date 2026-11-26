@@ -1,0 +1,28 @@
+ABOUT PAGE RECONNAISSANCE
+
+Target: https://medirozahospital.com/about.html
+Local evidence: evidence/web/about.html
+
+PUBLIC INFORMATION OBSERVED
+- Hospital history: Claims service since 2003.
+- Capacity: Claims 250 beds.
+- Specialists: Claims more than 40.
+- Departments: Cardiology, emergency care, pediatrics,
+  radiology and pathology.
+- Accreditation: Claims SANAS laboratory accreditation.
+- Address: 14 Cedar Avenue, Johannesburg, South Africa.
+- Telephone: +27 11 555 0100.
+- Email: info@medirozahospital.com.
+- Operating hours: 24 hours, Monday to Sunday.
+
+TECHNICAL OBSERVATIONS
+- CMS generator metadata: Mediroza CMS 1.4.2.
+- Public navigation links to patient and staff login pages.
+- Standard HTML page with public organizational information.
+
+SECURITY ASSESSMENT
+No confirmed vulnerability identified from this passive inspection.
+CMS version disclosure is informational and requires further
+verification before assigning security risk.
+
+METHOD: Passive inspection of publicly accessible HTML.

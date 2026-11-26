@@ -1,0 +1,42 @@
+
+MEDIROZA – AUTHENTICATION INTERFACE REVIEW
+Date: 24 November 2026
+
+PATIENT PORTAL
+Path: /patient/login.php
+
+Observed:
+- Username field
+- Password field
+- Show password option
+- Sign in button
+- Portal purpose: access lab reports and results
+
+STAFF PORTAL
+Path: /staff/login.php
+
+Observed:
+- Staff ID field
+- Password field
+- Sign in button
+- Access description: Internal staff access only
+
+COMPARATIVE OBSERVATIONS
+- Both portals use username/identifier and password authentication.
+- Patient and staff interfaces use different identifiers.
+- The patient page visibly provides a password visibility option.
+- The supplied staff page does not visibly show this option.
+
+SECURITY CONSIDERATIONS
+- Authentication must verify account identity.
+- Authorization must enforce role-based access restrictions.
+- Patient medical information requires strong access controls.
+- No authentication vulnerability has been confirmed.
+
+EVIDENCE
+- 13_patient_login.png
+- 14_staff_login.png
+
+LIMITATIONS
+Only the visible login interfaces were reviewed.
+No credentials were submitted and no private records were accessed.

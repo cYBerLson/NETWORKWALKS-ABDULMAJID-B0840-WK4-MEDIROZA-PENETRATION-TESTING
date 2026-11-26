@@ -1,0 +1,23 @@
+CONTACT PAGE RECONNAISSANCE
+
+Target: https://medirozahospital.com/contact.html
+Local evidence: evidence/web/contact.html
+
+PUBLIC INFORMATION OBSERVED
+Address: 14 Cedar Avenue, Johannesburg, South Africa.
+Telephone: +27 11 555 0100.
+Email: info@medirozahospital.com.
+Operating hours: Monday to Sunday, 24 hours.
+Emergency instructions: Call or visit the emergency unit.
+
+TECHNICAL OBSERVATIONS
+- CMS generator metadata: Mediroza CMS 1.4.2.
+- Public navigation links to patient and staff portals.
+- No HTML contact form detected in the inspected page.
+- Contact details are displayed as ordinary text.
+
+SECURITY ASSESSMENT
+No confirmed vulnerability identified during passive inspection.
+The published contact information appears intended for public visitors.
+
+METHOD: Passive inspection of publicly accessible HTML.

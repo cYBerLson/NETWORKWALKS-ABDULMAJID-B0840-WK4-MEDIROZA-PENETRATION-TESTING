@@ -1,0 +1,22 @@
+Target: medirozahospital.com
+Date: 24 November 2026
+
+Method: HTTP HEAD request
+Command: curl -I --max-time 15 http://medirozahospital.com
+
+Result: HTTP/1.1 301 Moved Permanently
+
+Location: https://medirozahospital.com/
+Server: LiteSpeed
+
+Observation:
+The HTTP homepage redirects to its HTTPS equivalent
+using a permanent 301 redirect.
+
+Security assessment:
+Positive observation. This encourages visitors to use
+the encrypted HTTPS version.
+
+Limitation:
+This test confirms the redirect for the homepage only.
+It does not establish whether HSTS is configured.

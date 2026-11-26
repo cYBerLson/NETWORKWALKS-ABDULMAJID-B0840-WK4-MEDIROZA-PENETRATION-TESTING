@@ -1,0 +1,26 @@
+NETWORKWALKS WEEK 4 - MEDIROZA
+Reconnaissance Note 01: DNS Lookup
+
+Target: medirozahospital.com
+Date: 24 November 2026
+Time: 17:46:59 WAT
+Tool: dig
+Command: dig medirozahospital.com
+
+Result:
+DNS resolution completed successfully (NOERROR).
+A record returned: 199.188.201.16
+TTL: 14247 seconds
+DNS Resolver: 8.8.8.8
+Query Time: 88 ms
+
+Interpretation:
+The domain successfully resolved to an IPv4 address.
+This confirms DNS resolution was successful at the time of testing.
+The returned address alone does not establish that it is the origin server.
+
+Security Finding:
+No vulnerability established from this DNS lookup alone.
+
+Evidence:
+evidence/screenshots/01_dns_lookup.png

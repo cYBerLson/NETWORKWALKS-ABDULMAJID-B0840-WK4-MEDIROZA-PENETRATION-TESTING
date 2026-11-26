@@ -1,0 +1,29 @@
+MEDIROZA GENERAL HOSPITAL
+LOGIN RESPONSE COMPARISON
+
+PATIENT PORTAL
+URL: https://medirozahospital.com/patient/login.php
+HTTP Status: 200
+Redirect URL: None
+Content Type: text/html; charset=UTF-8
+Response Time: 1.921801 seconds
+
+STAFF PORTAL
+URL: https://medirozahospital.com/staff/login.php
+HTTP Status: 200
+Redirect URL: None
+Content Type: text/html; charset=UTF-8
+Response Time: 1.003881 seconds
+
+ASSESSMENT
+
+Both authentication endpoints are accessible over HTTPS.
+Neither endpoint redirected during the tested GET requests.
+Both returned HTML content successfully.
+
+The response-time difference is informational only.
+It does not establish a performance or security weakness.
+
+CONCLUSION
+
+No vulnerability was confirmed by this response comparison.

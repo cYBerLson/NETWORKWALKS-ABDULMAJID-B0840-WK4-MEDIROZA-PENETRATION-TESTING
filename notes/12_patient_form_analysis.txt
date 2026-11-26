@@ -1,0 +1,29 @@
+
+PATIENT LOGIN FORM ANALYSIS
+Date: 24 November 2026
+Target: Mediroza General Hospital
+
+Source:
+evidence/web/patient_login.html
+
+FORM STRUCTURE
+- Method: POST
+- Action: login.php
+- Username field: name="username"
+- Password field: name="password"
+- Password type: password
+- Autocomplete: off
+- Submit button: Sign in
+- Show-password checkbox: Present
+
+SECURITY OBSERVATIONS
+- Form uses POST submission.
+- HTTPS was observed during the initial assessment.
+- No hidden CSRF token was visible in the inspected form.
+- Server-side CSRF protection has not been verified.
+- No authentication vulnerability has been confirmed.
+
+LIMITATIONS
+This was a static HTML review.
+No credentials were submitted.
+No authentication bypass was attempted.
